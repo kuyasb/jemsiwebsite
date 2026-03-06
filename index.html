@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ጀምሲ በለጬ | JEMSI BeleCHE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif; scroll-behavior: smooth; }
+        .hero-bg { background: linear-gradient(rgba(10, 45, 20, 0.85), rgba(10, 45, 20, 0.95)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb773b09?auto=format&fit=crop&q=80&w=1200'); background-size: cover; background-position: center; }
+        .loader { border: 3px solid #f3f3f3; border-radius: 50%; border-top: 3px solid #15803d; width: 20px; height: 20px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur shadow-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-red-600 text-white p-2 rounded font-bold text-lg shadow-sm">ጀ</div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold text-red-600 leading-none">ጀምሲ በለጬ</span>
+                    <span class="text-[10px] font-bold text-green-800 tracking-tighter uppercase">JEMSI BeleCHE</span>
+                </div>
+            </div>
+            <a href="tel:0910800300" class="bg-green-700 text-white px-5 py-2.5 rounded-full text-xs font-bold hover:bg-green-800 transition shadow-lg">
+                0910 800 300
+            </a>
+        </div>
+    </nav>
+
+    <section class="hero-bg min-h-[80vh] flex items-center justify-center text-center px-6 pt-20">
+        <div class="max-w-3xl">
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tighter">kOBO, HIRNA AND BELECHE</h1>
+            <p class="text-xl text-gray-300 mb-10 italic">Freshness delivered from Bole Michael to your doorstep.</p>
+            <div class="flex justify-center gap-5">
+                <a href="https://wa.me/251910800300" class="w-12 h-12 bg-[#25D366] rounded-xl flex items-center justify-center text-white font-bold shadow-xl hover:-translate-y-1 transition">WA</a>
+                <a href="https://t.me/JemsiBeleche" class="w-12 h-12 bg-[#0088cc] rounded-xl flex items-center justify-center text-white font-bold shadow-xl hover:-translate-y-1 transition">TG</a>
+                <a href="https://tiktok.com/@jemsibeleche" class="w-12 h-12 bg-black rounded-xl flex items-center justify-center text-white font-bold shadow-xl hover:-translate-y-1 transition">TT</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-white w-full" id="ai-section">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-3">✨ Smart Services</h2>
+                <p class="text-gray-500">Powered by Gemini AI</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Advisor -->
+                <div class="bg-green-50 rounded-3xl p-8 border border-green-100 flex flex-col">
+                    <h3 class="text-xl font-bold text-green-900 mb-4">Quality Advisor</h3>
+                    <textarea id="advisorInput" class="w-full p-4 rounded-xl border-none ring-1 ring-green-200 focus:ring-2 focus:ring-green-500 outline-none h-24 mb-4 text-green-900 bg-white" placeholder="e.g. How do I know if the Beleche is fresh today?"></textarea>
+                    <div class="flex gap-2">
+                        <button id="askBtn" class="flex-1 bg-green-700 text-white font-bold py-3 rounded-xl hover:bg-green-800 transition">Ask Expert</button>
+                        <button id="ttsBtn" class="hidden bg-white text-green-700 border border-green-200 px-4 rounded-xl hover:bg-green-100 transition">🔊</button>
+                    </div>
+                    <div id="advisorResContainer" class="mt-4 p-4 bg-white rounded-xl border border-green-100 text-green-800 text-sm leading-relaxed hidden"></div>
+                </div>
+                <!-- Tools -->
+                <div class="flex flex-col gap-6">
+                    <div class="bg-slate-900 text-white rounded-3xl p-6 shadow-xl">
+                        <h3 class="text-lg font-bold mb-2">✨ Match My Need</h3>
+                        <div class="flex gap-2 mb-3">
+                            <input id="matchInput" class="flex-1 bg-slate-800 border-none rounded-lg p-3 text-sm focus:ring-1 focus:ring-green-500 outline-none" placeholder="e.g. Studying all night">
+                            <button id="matchBtn" class="bg-green-600 px-4 py-2 rounded-lg text-xs font-bold hover:bg-green-700 transition">Match</button>
+                        </div>
+                        <p id="matchRes" class="text-xs italic text-green-400"></p>
+                    </div>
+                    <div class="bg-red-50 rounded-3xl p-6 border border-red-100">
+                        <h3 class="text-lg font-bold text-red-900 mb-2">✨ Send a Greeting</h3>
+                        <button id="greetBtn" class="w-full bg-red-600 text-white py-3 rounded-xl font-bold hover:bg-red-700 transition text-sm">Generate Blessing</button>
+                        <div id="greetRes" class="mt-3 p-3 bg-white rounded-lg text-red-900 text-xs font-medium border border-red-100 hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-white py-12 px-6 text-center">
+        <h4 class="text-xl font-bold text-red-500 mb-2 italic">ጀምሲ በለጬ</h4>
+        <p class="text-slate-400 text-xs">Bole Michael Round Area, Addis Ababa</p>
+    </footer>
+
+    <script>
+        const apiKey = "NEtlify";
+        const bName = "JEMSI BeleCHE";
+        
+        async function fetchAI(prompt, sys) {
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], systemInstruction: { parts: [{ text: sys }] } })
+                });
+                const data = await res.json();
+                return data.candidates[0].content.parts[0].text;
+            } catch(e) { return "Error connecting to AI."; }
+        }
+
+        // PCM to WAV helper
+        function pcmToWav(base64, sampleRate) {
+            const byteCharacters = atob(base64);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) byteNumbers[i] = byteCharacters.charCodeAt(i);
+            const buffer = new Uint8Array(byteNumbers).buffer;
+            const view = new DataView(buffer);
+            const wavBuffer = new ArrayBuffer(44 + buffer.byteLength);
+            const wavView = new DataView(wavBuffer);
+            const writeString = (offset, string) => { for (let i = 0; i < string.length; i++) wavView.setUint8(offset + i, string.charCodeAt(i)); };
+            writeString(0, 'RIFF'); wavView.setUint32(4, 32 + buffer.byteLength, true); writeString(8, 'WAVE'); writeString(12, 'fmt '); wavView.setUint32(16, 16, true); wavView.setUint16(20, 1, true); wavView.setUint16(22, 1, true); wavView.setUint32(24, sampleRate, true); wavView.setUint32(28, sampleRate * 2, true); wavView.setUint16(32, 2, true); wavView.setUint16(34, 16, true); writeString(36, 'data'); wavView.setUint32(40, buffer.byteLength, true);
+            for (let i = 0; i < buffer.byteLength; i++) wavView.setUint8(44 + i, view.getUint8(i));
+            return new Blob([wavBuffer], { type: 'audio/wav' });
+        }
+
+        // Advisor Logic
+        document.getElementById('askBtn').onclick = async () => {
+            const input = document.getElementById('advisorInput').value;
+            if(!input) return;
+            document.getElementById('askBtn').innerText = 'Thinking...';
+            const res = await fetchAI(input, `You are ${bName}'s expert advisor. Answer briefly about Khat selection.`);
+            document.getElementById('advisorResContainer').innerText = res;
+            document.getElementById('advisorResContainer').classList.remove('hidden');
+            document.getElementById('ttsBtn').classList.remove('hidden');
+            document.getElementById('askBtn').innerText = 'Ask Expert';
+        };
+
+        // TTS Logic
+        document.getElementById('ttsBtn').onclick = async () => {
+            const text = document.getElementById('advisorResContainer').innerText;
+            document.getElementById('ttsBtn').innerText = '⏳';
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: `Say warmly: ${text}` }] }],
+                        generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } } }
+                    })
+                });
+                const data = await res.json();
+                const blob = pcmToWav(data.candidates[0].content.parts[0].inlineData.data, 24000);
+                const audio = new Audio(URL.createObjectURL(blob));
+                audio.play();
+                audio.onended = () => document.getElementById('ttsBtn').innerText = '🔊';
+            } catch(e) { document.getElementById('ttsBtn').innerText = '🔊'; }
+        };
+
+        // Match Logic
+        document.getElementById('matchBtn').onclick = async () => {
+            const input = document.getElementById('matchInput').value;
+            if(!input) return;
+            document.getElementById('matchBtn').innerText = '...';
+            const res = await fetchAI(`Suggest stock for: ${input}`, `Recommend specific Khat type for ${bName}. One sentence.`);
+            document.getElementById('matchRes').innerText = res;
+            document.getElementById('matchBtn').innerText = 'Match';
+        };
+
+        // Greet Logic
+        document.getElementById('greetBtn').onclick = async () => {
+            document.getElementById('greetBtn').innerText = 'Generating...';
+            const res = await fetchAI("Give me a fresh blessing for a friend.", "Generate a short, traditional Ethiopian 'Berecha' blessing. Joyful tone.");
+            document.getElementById('greetRes').innerText = res;
+            document.getElementById('greetRes').classList.remove('hidden');
+            document.getElementById('greetBtn').innerText = 'Generate Blessing';
+        };
+    </script>
+</body>
+</html>
